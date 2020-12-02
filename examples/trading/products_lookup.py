@@ -38,7 +38,10 @@ request = ProductsLookup.Request(
 )
 
 # FETCH DATA
-products_lookup = trading_api.products_lookup(request=request)
+products_lookup = trading_api.products_lookup(
+    request=request,
+    raw=False,
+)
 
 # LOOP OVER PRODUCTS
 for product in products_lookup.products:
