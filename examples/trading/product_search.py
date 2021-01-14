@@ -30,12 +30,7 @@ trading_api = TradingAPI(credentials=credentials)
 # ESTABLISH CONNECTION
 trading_api.connect()
 
-# PREPARE REQUESTS
-request_lookup = ProductSearch.RequestLookup(
-    search_text = 'APPLE',
-    limit = 10,
-    offset = 0,
-)
+# PREPARE REQUEST
 request_stock = ProductSearch.RequestStocks(
     indexId=5,
     isInUSGreenList=False,
@@ -48,7 +43,6 @@ request_stock = ProductSearch.RequestStocks(
 )
 
 # FETCH DATA
-products_lookup = trading_api.product_search(request=request_lookup, raw=False)
 stock_list = trading_api.product_search(request=request_stock, raw=False)
 
 # LOOP OVER PRODUCTS
@@ -59,7 +53,3 @@ for product in stock_list.products:
 product = stock_list.products[0]
 for column in product:
     print(column, product[column])
-
-# DISPLAY LOOKUP
-for product in products_lookup.products:
-    print(dict(product))
