@@ -1,9 +1,9 @@
 # IMPORTATION STANDARD
-import requests
 import logging
 from typing import Dict, Union
 
 # IMPORTATION THIRD PARTY
+import requests
 from google.protobuf import json_format
 
 # IMPORTATION INTERNAL
