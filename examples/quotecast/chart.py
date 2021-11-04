@@ -20,21 +20,29 @@ quotecast_api = QuotecastAPI(user_token=user_token)
 
 # SUBSCRIBE TO METRICS
 request = Chart.Request()
-request.requestid = "1"
-request.resolution = Chart.Interval.PT1M
 request.culture = "fr-FR"
-request.series.append("issueid:360148977")
+request.period = Chart.Interval.PT1H
+request.requestid = "1"
+request.resolution = Chart.Interval.P1D
+# request.series.append("issueid:360148977")
 request.series.append("price:issueid:360148977")
-request.series.append("ohlc:issueid:360148977")
-request.series.append("volume:issueid:360148977")
-request.period = Chart.Interval.P1D
+# request.series.append("ohlc:issueid:360148977")
+# request.series.append("volume:issueid:360148977")
+# request.series.append("vwdkey:AAPL.BATS,E")
+# request.series.append("price:vwdkey:AAPL.BATS,E")
+# request.series.append("ohlc:vwdkey:AAPL.BATS,E")
+# request.series.append("volume:vwdkey:AAPL.BATS,E")
 request.tz = "Europe/Paris"
 
 # FETCH DATA
 chart = quotecast_api.get_chart(
     request=request,
-    override={"resolution": "P1D"},
+    override={
+        "resolution": "P1D",
+        "period": "P1W",
+    },
     raw=True,
 )
 
+# DISPLAY
 print(chart)
