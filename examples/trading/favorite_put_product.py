@@ -13,7 +13,7 @@ credentials = Credentials.model_validate(obj=config_dict)
 trading_api = TradingAPI(credentials=credentials)
 trading_api.connect()
 
-# DELETE AN EXISTING FAVORITE LIST
+# PUT A PRODUCT IN AN EXISTING FAVORITE LIST
 product_id = 65009
 list_id = 2608650
 success = trading_api.put_favorite_product(list_id=list_id, product_id=product_id)
